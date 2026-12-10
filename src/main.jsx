@@ -1,13 +1,13 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ThemeProvider } from './context/ThemeContext'
 import './index.css'
 import App from './App.jsx'
+import MotionProvider from './components/motion/MotionProvider'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <ThemeProvider>
+    <MotionProvider>
       <App />
-    </ThemeProvider>
+    </MotionProvider>
   </StrictMode>,
 )

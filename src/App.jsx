@@ -1,50 +1,48 @@
 import { useEffect, useState, Suspense, lazy } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
-import About from './components/About'
+import Story from './components/Story'
+import Films from './components/Films'
 import Portfolio from './components/Portfolio'
 import Experience from './components/Experience'
 import Skills from './components/Skills'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import Loader from './components/Loader'
+import ReelMarquee from './components/motion/ReelMarquee'
+import CursorLabel from './components/motion/CursorLabel'
+import ScrollProgress from './components/motion/ScrollProgress'
+
+const reel = ['Director', 'Cinematographer', 'Editor', 'Short films', 'TV commercials', 'AI ad films']
 
 const ProjectModal = lazy(() => import('./components/ProjectModal'))
 
 function App() {
-  const [loading, setLoading] = useState(true)
   const [selectedProject, setSelectedProject] = useState(null)
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 1000)
-    return () => clearTimeout(timer)
-  }, [])
-
-  useEffect(() => {
-    if (selectedProject) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = ''
-    }
+    document.body.style.overflow = selectedProject ? 'hidden' : ''
   }, [selectedProject])
 
   return (
     <>
-      <Loader visible={loading} />
+      <ScrollProgress />
       <Navbar />
       <main>
         <Hero />
-        <About />
-        <Experience />
+        <ReelMarquee items={reel} />
+        <Story />
+        <Films onProjectClick={setSelectedProject} />
         <Portfolio onProjectClick={setSelectedProject} />
-        <Skills onProjectClick={setSelectedProject} />
+        <Experience />
+        <Skills />
         <Contact />
       </main>
       <Footer />
+      <CursorLabel />
       <Suspense fallback={null}>
-        <ProjectModal 
-          project={selectedProject} 
-          onClose={() => setSelectedProject(null)} 
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
         />
       </Suspense>
     </>
