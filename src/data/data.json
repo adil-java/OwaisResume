@@ -2,11 +2,11 @@
   "personal": {
     "name": "Owais Javaid",
     "firstName": "Owais",
-    "title": "Senior Creative Designer & Visual Storyteller",
+    "title": "Director & Filmmaker",
     "tagline": [
-      "I Make Brands",
-      "Look Like They",
-      "Mean It."
+      "I make brands",
+      "look like they",
+      "mean it."
     ],
     "badge": "Available for projects",
     "description": "Senior Creative Designer with 5+ years of experience delivering high-impact visual communication, brand identity systems, video production, motion graphics, and AI-powered creative solutions across NGO, agency, and corporate environments.",
@@ -17,12 +17,46 @@
     "linkedin": "https://www.linkedin.com/in/owais-javaid",
     "linkedinDisplay": "linkedin.com/in/owais-javaid",
     "bio": [
-      "I'm Owais Javaid, a Senior Creative Designer and Visual Storyteller based in Karachi, Pakistan. Over the past 5+ years, I've been delivering high-impact visual communication, brand identity systems, video production, and AI-powered creative solutions across NGO, agency, and corporate environments.",
-      "My work spans brand identity, graphic design, video production, motion graphics, and digital content — built for organizations that want to make a real impression. Currently, I'm at Patients' Aid Foundation, where I translate a life-saving healthcare mission into compelling visual campaigns, leveraging AI-powered tools to accelerate creative production workflows."
+      "I started in technology, moved into design, and picked up a camera because still images weren't enough for the stories I wanted to tell. Today I work across the whole chain — concept, script, camera, edit, colour and sound — so the idea that starts a project is the one that reaches the screen.",
+      "I lead design and communication at NOWPDP, and as oj.director.ai I make AI-powered ad films and short-form campaigns for brands. Underneath all of it is one question: what should people feel, and what should they do next?"
     ],
     "quote": "I don't just make things look good. I ask: what do we want people to feel? What action should they take? Then I design backward from that answer.",
-    "contactCTA": "If you're a nonprofit, startup, or brand that needs a designer who cares about the work as much as you do — let's talk.",
-    "cvUrl": "/cv/OwaisJavaid_Resume.pdf"
+    "contactCTA": "Brands, agencies, nonprofits or hiring teams — if you have a story to tell or a role to fill, I'd like to hear about it.",
+    "cvUrl": "/cv/OwaisJavaid_Resume.pdf",
+    "roles": [
+      "Director",
+      "Cinematographer",
+      "Editor",
+      "AI Creative Producer"
+    ],
+    "intro": "I'm a director and filmmaker from Karachi. For more than five years I've told stories for brands, universities and nonprofits — behind the camera, in the edit, and now with generative AI.",
+    "story": [
+      {
+        "years": "2016 — 2018",
+        "title": "Started with technology",
+        "text": "Diploma of Associate Engineer in Computer Information Technology. Learned how digital work is built before learning how it should look."
+      },
+      {
+        "years": "2020 — 2022",
+        "title": "Learned the craft of design",
+        "text": "Senior Graphic Designer at Lakhani Solution — identities, campaigns and print for more than 100 clients."
+      },
+      {
+        "years": "2022 — 2024",
+        "title": "Picked up the camera",
+        "text": "Diplomas in Animation & VFX at NED University and Broadcast Media & Cinematography at Arena Multimedia."
+      },
+      {
+        "years": "2023 — 2025",
+        "title": "Stories with purpose",
+        "text": "Campaigns and films for Patients' Aid Foundation, the short film Ankahi, a TVC for Ilma University, and a Master in AI-Powered Video Editing at UIT."
+      },
+      {
+        "years": "2026 —",
+        "title": "Directing with AI",
+        "text": "Lead – Design & Communication at NOWPDP, AI ad films as oj.director.ai, and a BS in Media Sciences at Ilma University."
+      }
+    ]
   },
   "stats": [
     {
@@ -104,7 +138,7 @@
       "title": "Narrative Short Film | Cinematography & Direction",
       "category": "Video Production",
       "image": "/videos/AnkahiThumb.png",
-      "video": "/public/videos/Ankhahi_compressed.mp4",
+      "video": "/videos/Ankhahi_compressed.mp4",
       "description": "A cinematic independent short film exploring human connection. Handled full production, including scripting, camera operation, and color grading.",
       "client": "Independent Production",
       "year": "2024",
@@ -114,7 +148,10 @@
       "skills": [
         "Video Graphics & Editing",
         "Cinematography"
-      ]
+      ],
+      "filmTitle": "Ankahi",
+      "format": "Short film",
+      "featured": true
     },
     {
       "id": 8,
@@ -131,23 +168,26 @@
       "skills": [
         "Video Graphics & Editing",
         "Cinematography"
-      ]
+      ],
+      "filmTitle": "Ilma University",
+      "format": "TV commercial",
+      "featured": true
     },
     {
       "id": 3,
-      "title": "Nonprofit Storytelling | Motion Graphics & Video",
+      "title": "Nexera Toothpaste | Product Ad Animation",
       "category": "Video Production",
       "image": "/videos/NexaThumb.png",
       "video": "/videos/0934.mp4",
-      "description": "Short-form brand narrative video showcasing community impact programs, utilizing documentary editing style and custom motion graphics.",
-      "client": "Patients' Aid Foundation",
+      "description": "Short animated product spot for Nexera toothpaste, with Urdu on-screen messaging.",
+      "client": "Nexera",
       "year": "2023",
       "role": "Videographer & Video Editor",
       "likes": null,
       "views": null,
       "skills": [
-        "Video Graphics & Editing",
-        "Motion Graphics"
+        "Motion Graphics",
+        "Video Editing"
       ]
     },
     {
@@ -375,6 +415,48 @@
     "Video Production"
   ],
   "experience": [
+    {
+      "title": "Lead – Design & Communication",
+      "company": "NOWPDP",
+      "date": "August 2026 — Present",
+      "start": "2026-08",
+      "current": true,
+      "duration": "5 months",
+      "employmentType": "Full-time",
+      "workMode": "On-site",
+      "location": "Karachi, Pakistan",
+      "points": [
+        "Lead visual communication and creative design initiatives.",
+        "Develop communication materials for organizational campaigns.",
+        "Create digital and print assets for marketing and awareness activities.",
+        "Maintain visual consistency across communication channels.",
+        "Coordinate creative deliverables with internal stakeholders."
+      ]
+    },
+    {
+      "title": "Independent AI Creative Producer & Video Ads Specialist",
+      "company": "oj.director.ai",
+      "date": "February 2026 — Present",
+      "start": "2026-02",
+      "current": true,
+      "duration": "11 months",
+      "employmentType": "Self-employed",
+      "workMode": "Hybrid",
+      "location": "Karachi, Pakistan",
+      "summary": "I develop AI-powered advertising concepts and short-form video campaigns, combining creative direction, generative AI and professional post-production.",
+      "points": [
+        "Create AI UGC-style advertisements and spokesperson videos.",
+        "Develop product-focused advertising concepts and scripts.",
+        "Generate AI characters, product scenes and visual environments.",
+        "Produce cinematic AI video content for social media and digital campaigns.",
+        "Edit, refine and deliver final video advertisements.",
+        "Develop fashion, lifestyle and product commercial concepts."
+      ],
+      "link": {
+        "label": "View Portfolio on Instagram",
+        "url": "https://www.instagram.com/oj.director.ai/"
+      }
+    },
     {
       "title": "Creative Designer & Video Editor",
       "company": "Patients' Aid Foundation – JPMC",
@@ -666,6 +748,56 @@
       "icon": "Rw",
       "className": "rw",
       "level": "Advanced"
+    }
+  ],
+  "aiAds": [
+    {
+      "title": "After the rain",
+      "type": "Streetwear film",
+      "length": "0:36",
+      "orientation": "vertical",
+      "video": "/ai-ads/01-rain-streetwear.mp4",
+      "poster": "/ai-ads/01-rain-streetwear.jpg"
+    },
+    {
+      "title": "Pastel thread",
+      "type": "Fashion film",
+      "length": "0:42",
+      "orientation": "vertical",
+      "video": "/ai-ads/02-pastel-embroidery.mp4",
+      "poster": "/ai-ads/02-pastel-embroidery.jpg"
+    },
+    {
+      "title": "Last train",
+      "type": "Streetwear film",
+      "length": "0:18",
+      "orientation": "vertical",
+      "video": "/ai-ads/03-hoodie-subway.mp4",
+      "poster": "/ai-ads/03-hoodie-subway.jpg"
+    },
+    {
+      "title": "Getting ready in blue",
+      "type": "Fashion film",
+      "length": "0:59",
+      "orientation": "vertical",
+      "video": "/ai-ads/04-powder-blue-kameez.mp4",
+      "poster": "/ai-ads/04-powder-blue-kameez.jpg"
+    },
+    {
+      "title": "Navy heritage",
+      "type": "Fashion film",
+      "length": "0:52",
+      "orientation": "vertical",
+      "video": "/ai-ads/05-navy-heritage.mp4",
+      "poster": "/ai-ads/05-navy-heritage.jpg"
+    },
+    {
+      "title": "Fresh start",
+      "type": "Skincare product ad",
+      "length": "0:33",
+      "orientation": "vertical",
+      "video": "/ai-ads/06-facial-wash.mp4",
+      "poster": "/ai-ads/06-facial-wash.jpg"
     }
   ]
 }
