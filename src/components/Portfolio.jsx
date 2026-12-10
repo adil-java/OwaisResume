@@ -1,156 +1,110 @@
-import { useEffect, useRef, useState } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useMemo, useState } from 'react'
 import data from '../data/data.json'
+import RevealTitle from './motion/RevealTitle'
 
-gsap.registerPlugin(ScrollTrigger)
+const INITIAL_COUNT = 6
 
-function ProjectMedia({ project }) {
-  /* Render static thumbnail for all cards */
-  return <img src={project.image} alt={project.title} loading="lazy" />
+// Featured films live in their own section
+const stills = data.projects.filter((p) => !p.featured)
+
+// "Client | Project description" → { name, sub }
+function splitTitle(title) {
+  const [name, ...rest] = title.split('|').map((s) => s.trim())
+  return { name, sub: rest.join(' — ') }
 }
 
 export default function Portfolio({ onProjectClick }) {
-  const gridRef = useRef(null)
   const [activeCategory, setActiveCategory] = useState('All')
-  const [isMobile, setIsMobile] = useState(false)
   const [showAll, setShowAll] = useState(false)
-  const isFirstRender = useRef(true)
 
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth <= 768)
-    checkMobile()
-    window.addEventListener('resize', checkMobile)
-    return () => window.removeEventListener('resize', checkMobile)
+  const counts = useMemo(() => {
+    const c = { All: stills.length }
+    stills.forEach((p) => { c[p.category] = (c[p.category] || 0) + 1 })
+    return c
   }, [])
 
-  const handleCategoryChange = (category) => {
+  const filtered = useMemo(() => {
+    const base = stills.filter(
+      (p) => activeCategory === 'All' || p.category === activeCategory
+    )
+    // In "All", lead with still work and keep videos at the end
+    return activeCategory === 'All'
+      ? [...base.filter((p) => !p.video), ...base.filter((p) => p.video)]
+      : base
+  }, [activeCategory])
+
+  const visible = showAll || activeCategory !== 'All' ? filtered : filtered.slice(0, INITIAL_COUNT)
+
+  const selectCategory = (category) => {
     setActiveCategory(category)
     setShowAll(false)
   }
 
-  useEffect(() => {
-    if (isFirstRender.current) {
-      // Entrance animation on first scroll-into-view
-      const ctx = gsap.context(() => {
-        gsap.fromTo('.project-card',
-          { y: 50 },
-          {
-            scrollTrigger: {
-              trigger: gridRef.current,
-              start: 'top ',
-              once: true,
-            },
-            y: 0,
-            opacity: 1,
-            duration: 0.5,
-            ease: 'power3.out',
-            stagger: 0.05,
-          }
-        )
-      }, gridRef)
-      isFirstRender.current = false
-      return () => ctx.revert()
-    } else {
-      // Transition animation when category is changed or "See More" clicked
-      const ctx = gsap.context(() => {
-        gsap.fromTo('.project-card',
-          { y: 30 },
-          { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out', stagger: 0.05 }
-        )
-      }, gridRef)
-      return () => ctx.revert()
-    }
-  }, [activeCategory, showAll])
-
-  const baseFiltered = data.projects.filter(
-    (project) => activeCategory === 'All' || project.category === activeCategory
-  )
-
-  // Push video projects to the end when viewing "All" category
-  const filteredProjects = activeCategory === 'All'
-    ? [...baseFiltered.filter(p => !p.video), ...baseFiltered.filter(p => !!p.video)]
-    : baseFiltered
-
-  const displayProjects = !showAll && activeCategory === 'All'
-    ? filteredProjects.slice(0, 6)
-    : filteredProjects
-
   return (
-    <section className="section" id="portfolio">
-      <div className="glass-blob blob-1"></div>
-      <div className="glass-blob blob-2"></div>
-      <div className="glass-blob blob-3"></div>
-
+    <section className="section" id="work">
       <div className="container">
-        <div className="portfolio-header">
-          <div>
-            <span className="section-label">Selected Work</span>
-            <h2 className="section-title">Projects & Campaigns</h2>
-            <p className="section-subtitle">
-              A curated selection of brand identities, campaigns, and visual content
-              crafted for organizations that want to make a real impression.
-            </p>
-          </div>
-          <div className="portfolio-filters">
-            {data.projectCategories.map((category) => (
+        <div className="section-head">
+          <RevealTitle className="section-title display">Campaigns & design</RevealTitle>
+          <p className="section-intro">
+            Identities, campaigns and social content — the design side of the same storytelling.
+          </p>
+        </div>
+
+        <div>
+          <div className="filters" role="tablist" aria-label="Filter projects">
+            {data.projectCategories.filter((c) => counts[c]).map((category) => (
               <button
                 key={category}
-                className={`filter-btn ${activeCategory === category ? 'active' : ''}`}
-                onClick={() => handleCategoryChange(category)}
+                role="tab"
+                aria-selected={activeCategory === category}
+                className={`filter ${activeCategory === category ? 'active' : ''}`}
+                onClick={() => selectCategory(category)}
               >
                 {category}
+                <sup>{counts[category]}</sup>
               </button>
             ))}
           </div>
         </div>
 
-        <div className="portfolio-grid" ref={gridRef}>
-          {displayProjects.map((project) => {
-            const hasVideo = !!project.video
-
+        <div className="work-grid">
+          {visible.map((project, i) => {
+            const { name, sub } = splitTitle(project.title)
             return (
-              <div
-                className={`project-card ${hasVideo ? 'has-video' : ''}`}
-                key={project.id}
+              <button
+                className="work-card"
+                data-cursor="View"
+                key={`${activeCategory}-${project.id}`}
                 onClick={() => onProjectClick(project)}
-                id={`project-${project.id}`}
+                style={{ animationDelay: `${(i % INITIAL_COUNT) * 50}ms` }}
               >
-                <div className="project-image">
-                  <ProjectMedia project={project} />
-                  {hasVideo && (
-                    <div className="video-badge">
-                      <svg width="10" height="10" viewBox="0 0 24 24" fill="white">
+                <div className="work-media">
+                  <img src={project.image} alt="" loading="lazy" />
+                  {project.video && (
+                    <span className="work-badge">
+                      <svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <polygon points="5 3 19 12 5 21 5 3" />
                       </svg>
-                      VIDEO
-                    </div>
+                      Video
+                    </span>
                   )}
                 </div>
-                <div className="project-info">
-                  <h3>{project.title}</h3>
-                  <div className="project-meta-row">
-                    <span className="project-category">{project.category}</span>
-                    {project.skills && (
-                      <div className="project-skills">
-                        {project.skills.slice(0, 2).map((skill) => (
-                          <span key={skill} className="project-skill-tag">
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
-                    )}
+                <div className="work-caption">
+                  <div>
+                    <span className="work-title">{name}</span>
+                    <span className="work-sub">{sub || project.category}</span>
                   </div>
+                  <span className="work-year">{project.year}</span>
                 </div>
-              </div>
+              </button>
             )
           })}
         </div>
 
-        {!showAll && activeCategory === 'All' && filteredProjects.length > 6 && (
-          <div style={{ display: 'flex', justifyContent: 'center', marginTop: 'var(--space-2xl)' }}>
-            <button className="btn-secondary" onClick={() => setShowAll(true)}>
-              See More Projects
+        {!showAll && activeCategory === 'All' && filtered.length > INITIAL_COUNT && (
+          <div className="work-more">
+            <button className="btn btn-outline" onClick={() => setShowAll(true)}>
+              Show all {filtered.length} projects
             </button>
           </div>
         )}

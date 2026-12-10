@@ -1,85 +1,81 @@
 import { useEffect, useState } from 'react'
-import ThemeToggle from './ThemeToggle'
+import data from '../data/data.json'
+import Magnetic from './motion/Magnetic'
+
+const links = [
+  { id: 'story', label: 'Story' },
+  { id: 'films', label: 'Films' },
+  { id: 'work', label: 'Work' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'craft', label: 'Craft' },
+  { id: 'contact', label: 'Contact' },
+]
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50)
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   useEffect(() => {
-    // Menu body scroll lock removed to prevent jumping on mobile
+    document.body.style.overflow = menuOpen ? 'hidden' : ''
+    const onKey = (e) => e.key === 'Escape' && setMenuOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
   }, [menuOpen])
 
-  const scrollTo = (id) => {
-    setMenuOpen(false)
-    // Small timeout to allow the mobile menu animation to start closing
-    // and release the body overflow lock before executing the smooth scroll.
-    setTimeout(() => {
-      const el = document.getElementById(id)
-      if (el) el.scrollIntoView({ behavior: 'smooth' })
-    }, 180)
-  }
+  const close = () => setMenuOpen(false)
 
   return (
-    <nav className={`navbar ${scrolled ? 'scrolled' : ''}`} id="navbar">
-      <div className="container">
-        <a href="#" className="nav-logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-         <span><span>Owais<span>.<span className="logo-w">J</span></span></span></span>
+    <header className={`nav ${scrolled || menuOpen ? 'is-scrolled' : ''}`}>
+      <div className="container nav-inner">
+        <a href="#top" className="nav-brand" onClick={close}>
+          Owais Javaid<span>.</span>
         </a>
 
-        <div className="nav-links">
-          <button className="nav-link" onClick={() => scrollTo('about')}>About</button>
-          <button className="nav-link" onClick={() => scrollTo('experience')}>Experience</button>
-          <button className="nav-link" onClick={() => scrollTo('portfolio')}>Work</button>
-          <button className="nav-link" onClick={() => scrollTo('skills')}>Skills</button>
-          <ThemeToggle />
-          <button className="nav-cta" onClick={() => scrollTo('contact')}>Get In Touch</button>
-        </div>
+        <nav className="nav-links" aria-label="Primary">
+          {links.slice(0, 5).map((l) => (
+            <a key={l.id} href={`#${l.id}`}>{l.label}</a>
+          ))}
+        </nav>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <div className="mobile-theme-toggle">
-            <ThemeToggle />
-          </div>
+        <div className="nav-actions">
+          <Magnetic><a href="#contact" className="btn btn-solid btn-sm nav-cta">Get in touch</a></Magnetic>
           <button
-            className={`nav-toggle ${menuOpen ? 'active' : ''}`}
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
-            id="nav-toggle"
+            className="nav-menu-btn"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
           >
-            <span></span>
-            <span></span>
-            <span></span>
+            {menuOpen ? 'Close' : 'Menu'}
           </button>
         </div>
       </div>
 
-      <div className={`mobile-menu ${menuOpen ? 'open' : ''}`} id="mobile-menu">
-        <button className="nav-link" onClick={() => scrollTo('about')}>About</button>
-        <button className="nav-link" onClick={() => scrollTo('experience')}>Experience</button>
-        <button className="nav-link" onClick={() => scrollTo('portfolio')}>Work</button>
-        <button className="nav-link" onClick={() => scrollTo('skills')}>Skills</button>
-        <button className="nav-link" onClick={() => scrollTo('contact')}>Contact</button>
+      <div className={`mobile-menu ${menuOpen ? 'open' : ''}`} id="mobile-menu" aria-hidden={!menuOpen}>
+        <nav aria-label="Mobile">
+          {links.map((l, i) => (
+            <a key={l.id} href={`#${l.id}`} onClick={close} tabIndex={menuOpen ? 0 : -1}>
+              {l.label}
+              <small>{String(i + 1).padStart(2, '0')}</small>
+            </a>
+          ))}
+        </nav>
         <a
-          className="mobile-download-cv"
-          href="/cv/OwaisJavaid_Resume.pdf"
+          className="btn btn-outline"
+          href={data.personal.cvUrl}
           download="OwaisJavaid_Resume.pdf"
-          id="mobile-download-cv-btn"
-          onClick={() => setMenuOpen(false)}
+          onClick={close}
+          tabIndex={menuOpen ? 0 : -1}
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
           Download CV
         </a>
-        <ThemeToggle />
       </div>
-    </nav>
+    </header>
   )
 }

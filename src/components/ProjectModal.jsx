@@ -1,133 +1,113 @@
 import { useEffect, useRef, useState } from 'react'
 
+function Slider({ images, title }) {
+  const trackRef = useRef(null)
+  const [index, setIndex] = useState(0)
+
+  const go = (i) => {
+    const track = trackRef.current
+    if (!track) return
+    track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' })
+  }
+
+  return (
+    <div className="modal-slider">
+      <div
+        className="modal-slider-track"
+        ref={trackRef}
+        onScroll={(e) => {
+          const t = e.currentTarget
+          setIndex(Math.round(t.scrollLeft / t.clientWidth))
+        }}
+      >
+        {images.map((src, i) => (
+          <div className="modal-slide" key={src}>
+            <img src={src} alt={`${title} — image ${i + 1} of ${images.length}`} loading={i === 0 ? 'eager' : 'lazy'} />
+          </div>
+        ))}
+      </div>
+      {images.length > 1 && (
+        <div className="slider-nav">
+          <button onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous image">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+          </button>
+          <span>{index + 1} / {images.length}</span>
+          <button onClick={() => go(index + 1)} disabled={index === images.length - 1} aria-label="Next image">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}
+
 export default function ProjectModal({ project, onClose }) {
-  const videoRef = useRef(null)
-  const [activeImgIndex, setActiveImgIndex] = useState(0)
-
-  // Reset image slider index when project changes
-  useEffect(() => {
-    setActiveImgIndex(0)
-  }, [project])
+  const closeRef = useRef(null)
 
   useEffect(() => {
-    const handleEsc = (e) => {
-      if (e.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', handleEsc)
-    return () => window.removeEventListener('keydown', handleEsc)
+    const onKey = (e) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
+
+  useEffect(() => {
+    if (project) closeRef.current?.focus()
+  }, [project])
 
   return (
     <div
-      className={`project-modal-overlay ${project ? 'open' : ''}`}
+      className={`modal-overlay ${project ? 'open' : ''}`}
       onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
-      id="project-modal"
+      aria-hidden={!project}
     >
       {project && (
-        <>
-          <button className="modal-close" onClick={onClose} aria-label="Close modal" id="modal-close">
-            ✕
+        <div className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <button className="modal-close" onClick={onClose} aria-label="Close" ref={closeRef}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
           </button>
-          <div className="project-modal">
+
+          <div className="modal-media">
             {project.video ? (
-              <video
-                ref={videoRef}
-                className="modal-image"
-                src={project.video}
-                controls
-                playsInline
-                autoPlay
-                muted
-                poster={project.image}
-              />
-            ) : project.images && project.images.length > 0 ? (
-              <div className="modal-slider">
-                <div
-                  className="modal-slider-track"
-                  onScroll={(e) => {
-                    const track = e.currentTarget
-                    const index = Math.round(track.scrollLeft / track.clientWidth)
-                    setActiveImgIndex(index)
-                  }}
-                >
-                  {project.images.map((imgUrl, idx) => (
-                    <div className="modal-slide" key={idx}>
-                      <img
-                        className="modal-image slide-image"
-                        src={imgUrl}
-                        alt={`${project.title} - Slide ${idx + 1}`}
-                        loading="lazy"
-                      />
-                    </div>
-                  ))}
-                </div>
-                {project.images.length > 1 && (
-                  <div className="modal-slider-dots">
-                    {project.images.map((_, idx) => (
-                      <span
-                        key={idx}
-                        className={`slider-dot ${activeImgIndex === idx ? 'active' : ''}`}
-                      ></span>
-                    ))}
-                  </div>
-                )}
-              </div>
+              <video src={project.video} controls playsInline autoPlay muted poster={project.image} />
+            ) : project.images?.length ? (
+              <Slider key={project.id} images={project.images} title={project.title} />
             ) : (
-              <img
-                className="modal-image"
-                src={project.image}
-                alt={project.title}
-                loading="lazy"
-              />
+              <img src={project.image} alt={project.title} />
             )}
-            <div className="modal-content">
-              <h2>{project.title}</h2>
-              <div className="modal-category-row">
-                <span className="modal-category">{project.category}</span>
-                {project.skills && (
-                  <div className="modal-skills">
-                    {project.skills.map((skill) => (
-                      <span key={skill} className="modal-skill-tag">
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-              <p>{project.description}</p>
-
-              {project.behanceUrl && (
-                <a
-                  href={project.behanceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-submit"
-                  style={{ marginTop: 'var(--space-md)', textDecoration: 'none' }}
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  View on Behance →
-                </a>
-              )}
-
-              <div className="modal-details">
-                {project.client && (
-                  <div className="modal-detail-item">
-                    <span className="detail-label">Client</span>
-                    <span className="detail-value">{project.client}</span>
-                  </div>
-                )}
-                <div className="modal-detail-item">
-                  <span className="detail-label">Year</span>
-                  <span className="detail-value">{project.year}</span>
-                </div>
-                <div className="modal-detail-item">
-                  <span className="detail-label">Role</span>
-                  <span className="detail-value">{project.role}</span>
-                </div>
-              </div>
-            </div>
           </div>
-        </>
+
+          <div className="modal-info">
+            <span className="label">{project.format || project.category}{project.year ? `, ${project.year}` : ''}</span>
+            <h2 id="modal-title" className="display">{project.filmTitle || project.title.split('|')[0].trim()}</h2>
+            <p>{project.description}</p>
+
+            <dl className="modal-facts">
+              {project.client && (
+                <div><dt className="label">Client</dt><dd>{project.client}</dd></div>
+              )}
+              {project.role && (
+                <div><dt className="label">Role</dt><dd>{project.role}</dd></div>
+              )}
+              {project.year && (
+                <div><dt className="label">Year</dt><dd>{project.year}</dd></div>
+              )}
+              {project.skills?.length > 0 && (
+                <div><dt className="label">Scope</dt><dd>{project.skills.join(', ')}</dd></div>
+              )}
+            </dl>
+
+            {project.behanceUrl && (
+              <a className="btn btn-solid" href={project.behanceUrl} target="_blank" rel="noopener noreferrer">
+                View case study on Behance
+                <svg className="arrow-ne" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9" />
+                </svg>
+              </a>
+            )}
+          </div>
+        </div>
       )}
     </div>
   )
